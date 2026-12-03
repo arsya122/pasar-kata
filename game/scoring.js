@@ -1,0 +1,1 @@
+export function breakdown(word,quote,order,points,late){const exact=order?50:0;const patience=late?Math.round(quote.total/2):quote.total;const score=points+quote.rarity+exact+Math.round(quote.base*.25);return {score,paid:patience,parts:`${word.toUpperCase()} +${score} · ${word.length} huruf · huruf langka +${quote.rarity} · pesanan tepat +${exact}`};}

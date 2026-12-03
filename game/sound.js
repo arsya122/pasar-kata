@@ -1,0 +1,2 @@
+let context;
+export function blip(frequency=620,duration=.045,volume=.035){try{context??=new AudioContext();if(context.state==='suspended')context.resume();const oscillator=context.createOscillator(),gain=context.createGain(),now=context.currentTime;oscillator.type='sine';oscillator.frequency.value=frequency;gain.gain.setValueAtTime(volume,now);gain.gain.exponentialRampToValueAtTime(.001,now+duration);oscillator.connect(gain);gain.connect(context.destination);oscillator.start(now);oscillator.stop(now+duration)}catch{}}

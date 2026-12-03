@@ -1,0 +1,2 @@
+const rare='qzxvj';
+export function priceFor(word,order,day,streak){const rarity=[...word].reduce((n,c)=>n+(rare.includes(c)?40:'kwy'.includes(c)?16:0),0);const demand=[...word].filter(c=>'aienrts'.includes(c)).length*5;const base=[0,0,0,90,145,210,285,365,450][word.length]||500;const shift=day===1?1:day===2?1.13:1.28;const total=Math.round((base+rarity+demand+order.base*.12)*shift*(streak>=3?2:1));return {base,rarity,demand,total};}
